@@ -31,7 +31,7 @@
     }
 
     document.querySelectorAll(".reveal:not(.manifest-title)").forEach((element) => reveal(element, element));
-    for (const frame of document.querySelectorAll("[data-scroll-frame]")) {
+    for (const frame of conditions.wide ? document.querySelectorAll("[data-scroll-frame]") : []) {
       gsap.fromTo(frame.querySelector("img"), {scale: 1.18, yPercent: -6}, {
         scale: 1.18,
         yPercent: 6,
@@ -54,6 +54,9 @@
     }
 
     const studyPreview = document.querySelector(".study-preview");
+    const studies = document.querySelector(".studies");
+    const refreshStudies = () => ScrollTrigger.refresh(true);
+    studies?.addEventListener("toggle", refreshStudies, true);
     context.add("changeStudy", () => {
       const image = studyPreview.querySelector(".study-image[aria-hidden=false]");
       gsap.fromTo(image, {clipPath: "polygon(0 0, 78% 0, 60% 100%, 0 100%)"}, {
@@ -70,6 +73,7 @@
     return () => {
       document.documentElement.classList.remove("motion-active");
       studyPreview?.removeEventListener("studychange", context.changeStudy);
+      studies?.removeEventListener("toggle", refreshStudies, true);
       if (cleanupCampaign) cleanupCampaign();
     };
   });
@@ -135,17 +139,20 @@
       ease: "power2.out",
       scrollTrigger: {trigger: ".look-layout", start: "top 92%", end: "top 51%", scrub: .45}
     });
-    gsap.fromTo(".look-frame", {clipPath: "inset(4% 7% 8% 7%)"}, {
-      clipPath: "inset(0% 0% 0% 0%)",
-      ease: "none",
-      scrollTrigger: {trigger: ".look-frame", start: "top bottom", end: "top 57%", scrub: .3}
-    });
+    if (conditions.wide) {
+      gsap.fromTo(".look-frame", {clipPath: "inset(4% 7% 8% 7%)"}, {
+        clipPath: "inset(0% 0% 0% 0%)",
+        ease: "none",
+        scrollTrigger: {trigger: ".look-frame", start: "top bottom", end: "top 57%", scrub: .3}
+      });
+    }
 
     const lookImage = document.querySelector("#look-image");
     context.add("changeLook", ({detail}) => {
+      if (!conditions.wide) ScrollTrigger.refresh(true);
       const from = detail.direction > 0 ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)";
       const lookPanels = lookImage.parentElement.querySelectorAll("img:not([hidden])");
-      gsap.fromTo(lookPanels, {clipPath: from, scale: 1.045}, {
+      gsap.fromTo(lookPanels, {clipPath: from, scale: conditions.wide ? 1.045 : 1}, {
         clipPath: "inset(0% 0% 0% 0%)",
         scale: 1,
         duration: .54,

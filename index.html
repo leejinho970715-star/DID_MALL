@@ -50,11 +50,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261209-cut">
+  <link rel="stylesheet" href="style.css?v=20261209-images">
   <script src="main.js?v=20261209-quick" defer></script>
   <script src="assets/gsap.min.js" defer></script>
   <script src="assets/ScrollTrigger.min.js" defer></script>
-  <script src="motion.js?v=20261209-mobile" defer></script>
+  <script src="motion.js?v=20261209-images" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
@@ -140,9 +140,9 @@
       <div class="section-head"><h2 id="portfolio-title" class="display reveal">PORTFOLIO.</h2><p>완성된 옷에 남긴 제작의 흔적.</p></div>
       <div class="portfolio-grid">
         <div class="studies">
-          <details name="construction" data-study="seam" data-active open><summary><span class="mono">01</span> EXTERNAL SEAM</summary><p>안으로 접히던 시접을 겉으로 돌려, 패널이 만나는 지점을 옷의 표면에 드러냅니다.</p></details>
-          <details name="construction" data-study="offset"><summary><span class="mono">02</span> OFFSET BALANCE</summary><p>양쪽 라펠의 각도와 여밈 위치를 다르게 잡았습니다. 몸을 돌릴 때 서로 다른 윤곽이 드러납니다.</p></details>
-          <details name="construction" data-study="hem"><summary><span class="mono">03</span> LAYERED HEM</summary><p>길이가 다른 두 겹의 패널을 사용했습니다. 걸음을 옮길 때 안쪽 패널이 잠깐씩 모습을 드러냅니다.</p></details>
+          <details name="construction" data-study="seam" data-active open><summary><span class="mono">01</span> EXTERNAL SEAM</summary><p>안으로 접히던 시접을 겉으로 돌려, 패널이 만나는 지점을 옷의 표면에 드러냅니다.</p><img class="study-inline" src="assets/process-stitch.jpg" alt="검정 원단 겉면에 남긴 밝은 가봉선" loading="lazy" width="512" height="1024"></details>
+          <details name="construction" data-study="offset"><summary><span class="mono">02</span> OFFSET BALANCE</summary><p>양쪽 라펠의 각도와 여밈 위치를 다르게 잡았습니다. 몸을 돌릴 때 서로 다른 윤곽이 드러납니다.</p><img class="study-inline" src="assets/jacket.jpg" alt="좌우가 어긋나는 블랙 재킷의 라펠과 한쪽으로 치우친 여밈" loading="lazy" width="512" height="900"></details>
+          <details name="construction" data-study="hem"><summary><span class="mono">03</span> LAYERED HEM</summary><p>길이가 다른 두 겹의 패널을 사용했습니다. 걸음을 옮길 때 안쪽 패널이 잠깐씩 모습을 드러냅니다.</p><img class="study-inline" src="assets/shirt.jpg" alt="길이가 다른 면 패널이 겹쳐진 흰색 셔츠 밑단" loading="lazy" width="512" height="900"></details>
         </div>
         <div class="study-preview" data-current="seam">
           <img class="study-image" data-preview="seam" src="assets/process-stitch.jpg" alt="검정 원단 겉면에 남긴 밝은 가봉선" loading="lazy" aria-hidden="false">
@@ -162,7 +162,7 @@
   </main>
 
   <footer class="footer wrap mono">
-    <span>© 2026 did mall shop. Developed By Eungyu Lee</span>
+    <div class="footer-brand"><a href="#home" aria-label="DID MALL 홈"><img src="assets/logo.svg" width="117" height="24" alt="" loading="lazy"></a><span>© 2026 did mall shop. Developed By Eungyu Lee</span></div>
     <a href="#home">BACK TO TOP</a>
   </footer>
   <a class="quick-top mono" href="#home" aria-label="맨 위로 이동" hidden><span class="quick-top-icon" aria-hidden="true"></span><span>TOP</span></a>
