@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="DID MALL의 해체주의 패션 컬렉션 EXPOSED SEAMS. 비대칭 재킷, 이중 봉제선 팬츠와 레이어드 셔츠를 쇼핑하고 캠페인 룩북과 재단 포트폴리오를 만나보세요.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://leejinho970715-star.github.io/DID_MALL/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DID MALL">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://leejinho970715-star.github.io/DID_MALL/">
+  <meta property="og:title" content="DID MALL | EXPOSED SEAMS">
+  <meta property="og:description" content="잘라낸 경계, 드러난 구조. DID MALL의 해체주의 패션 컬렉션과 캠페인 룩북.">
+  <meta property="og:image" content="https://leejinho970715-star.github.io/DID_MALL/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DID MALL EXPOSED SEAMS 문구와 흰 봉제선이 드러난 블랙 재킷 화보">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DID MALL | EXPOSED SEAMS">
+  <meta name="twitter:description" content="잘라낸 경계, 드러난 구조. DID MALL의 해체주의 패션 컬렉션과 캠페인 룩북.">
+  <meta name="twitter:image" content="https://leejinho970715-star.github.io/DID_MALL/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="DID MALL EXPOSED SEAMS 문구와 흰 봉제선이 드러난 블랙 재킷 화보">
+  <title>DID MALL | 해체주의 패션 컬렉션 EXPOSED SEAMS</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://leejinho970715-star.github.io/DID_MALL/#brand",
+          "name": "DID MALL",
+          "url": "https://leejinho970715-star.github.io/DID_MALL/",
+          "logo": "https://leejinho970715-star.github.io/DID_MALL/assets/logo.svg"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://leejinho970715-star.github.io/DID_MALL/#website",
+          "name": "DID MALL",
+          "url": "https://leejinho970715-star.github.io/DID_MALL/",
+          "inLanguage": "ko-KR",
+          "publisher": {"@id": "https://leejinho970715-star.github.io/DID_MALL/#brand"}
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+  <script src="assets/gsap.min.js" defer></script>
+  <script src="assets/ScrollTrigger.min.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
+  <header class="header">
+    <a href="#home" class="brand" aria-label="DID MALL 홈"><img src="assets/logo.svg" width="132" height="28" alt=""></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">MENU <span aria-hidden="true">+</span></button>
+    <nav id="navigation" aria-label="메인 메뉴">
+      <a href="#shop" class="nav-link" data-shop>SHOP</a>
+      <a href="#lookbook" class="nav-link">LOOKBOOK</a>
+      <a href="portfolio.html" class="nav-link">PORTFOLIO</a>
+      <a href="about.html" class="nav-link">ABOUT US</a>
+      <button type="button" class="nav-link" data-open="paper">WHITE PAPER</button>
+    </nav>
+    <button type="button" class="bag-button" data-open="bag" aria-label="쇼핑백 열기">BAG <span id="bag-count">0</span></button>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <div class="campaign-scroll" id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img class="hero-photo" src="assets/campaign.jpg" alt="콘크리트 스튜디오에서 비대칭 블랙 테일러링을 입은 두 모델" fetchpriority="high">
+      </div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-top mono"><span><i class="plus" aria-hidden="true">+</i> &nbsp; DID MALL COLLECTION</span><span>SEOUL, KR</span></div>
+        <div class="hero-copy">
+          <h1 id="hero-title"><span><b>EXPOSED</b></span><span><b>SEAMS<span class="hero-dot">.</span></b></span></h1>
+          <p>잘라낸 경계, 드러난 구조.</p>
+          <a class="button button-light" href="#shop">SHOP THE COLLECTION <span aria-hidden="true">+</span></a>
+        </div>
+        <div class="hero-bottom mono"><a href="#manifesto">SCROLL TO EXPLORE</a><span>EXPOSED SEAMS / EDITION 01</span></div>
+      </div>
+    </section>
+    </div>
+
+    <section id="manifesto" class="manifesto wrap" aria-labelledby="manifesto-title">
+      <div class="section-label mono"><span class="plus" aria-hidden="true">+</span> DESIGN MANIFESTO</div>
+      <div class="manifest-grid">
+        <div class="manifest-copy">
+          <h2 class="display reveal manifest-title" id="manifesto-title"><span class="title-mask"><span class="title-line">UNDONE.</span></span><span class="title-mask"><span class="title-line">REASSEMBLED.</span></span></h2>
+          <p class="reveal">옷의 안쪽에 숨겨진 선을 밖으로 꺼냈습니다.<br class="desktop-only"> 옮겨진 봉제선과 겹쳐진 패널이 몸을 따라 새로운 균형을 만듭니다.</p>
+        </div>
+        <div class="motion-object" aria-hidden="true">
+          <div class="drafting"></div>
+          <img src="assets/thread.png" alt="" loading="lazy" width="620" height="620">
+          <span class="cross cross-a">+</span><span class="cross cross-b">+</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="shop wrap" aria-labelledby="shop-title">
+      <div class="section-label mono"><span class="plus" aria-hidden="true">+</span> EXPOSED SEAMS</div>
+      <div class="section-head"><h2 id="shop-title" class="display reveal">THE SHOP.</h2><p>실루엣을 다시 그리는 세 가지 피스.</p></div>
+      <div id="filters" class="filters" aria-label="상품 카테고리"></div>
+      <div id="products" class="products"></div>
+    </section>
+
+    <section id="lookbook" class="lookbook" aria-labelledby="lookbook-title">
+      <div class="wrap">
+        <div class="section-label mono"><span class="plus" aria-hidden="true">+</span> CAMPAIGN</div>
+        <div class="section-head"><h2 id="lookbook-title" class="display reveal">LOOKBOOK.</h2><p>몸이 움직일 때 달라지는 재단의 선.</p></div>
+        <div class="look-frame">
+          <img id="look-image" src="assets/campaign.jpg" alt="노출된 시접이 돋보이는 블랙 테일러링 캠페인" loading="lazy">
+          <img id="look-detail" class="look-detail" alt="" decoding="async" hidden>
+        </div>
+        <div class="look-controls">
+          <div aria-live="polite"><span class="mono" id="look-index">01 / 03</span><h3 id="look-title">EXPOSED SEAMS</h3><p id="look-caption">콘크리트 위로 드리운 겹과 그림자.</p></div>
+          <div class="look-buttons"><button id="previous" type="button" aria-label="이전 룩">‹</button><button id="next" type="button" aria-label="다음 룩">›</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio wrap" aria-labelledby="portfolio-title">
+      <div class="section-label mono"><span class="plus" aria-hidden="true">+</span> CONSTRUCTION STUDIES</div>
+      <div class="section-head"><h2 id="portfolio-title" class="display reveal">PORTFOLIO.</h2><p>완성된 옷에 남긴 제작의 흔적.</p></div>
+      <div class="portfolio-grid">
+        <div class="studies">
+          <details name="construction" data-study="seam" open><summary><span class="mono">01</span> EXTERNAL SEAM</summary><p>안으로 접히던 시접을 겉으로 돌려, 패널이 만나는 지점을 옷의 표면에 드러냅니다.</p></details>
+          <details name="construction" data-study="offset"><summary><span class="mono">02</span> OFFSET BALANCE</summary><p>양쪽 라펠의 각도와 여밈 위치를 다르게 잡았습니다. 몸을 돌릴 때 서로 다른 윤곽이 드러납니다.</p></details>
+          <details name="construction" data-study="hem"><summary><span class="mono">03</span> LAYERED HEM</summary><p>길이가 다른 두 겹의 패널을 사용했습니다. 걸음을 옮길 때 안쪽 패널이 잠깐씩 모습을 드러냅니다.</p></details>
+        </div>
+        <div class="study-preview" data-current="seam">
+          <img class="study-image" data-preview="seam" src="assets/process-stitch.jpg" alt="검정 원단 겉면에 남긴 밝은 가봉선" loading="lazy">
+          <img class="study-image" data-preview="offset" src="assets/jacket.jpg" alt="좌우가 어긋나는 블랙 재킷의 라펠과 한쪽으로 치우친 여밈" loading="lazy" aria-hidden="true">
+          <img class="study-image" data-preview="hem" src="assets/shirt.jpg" alt="길이가 다른 면 패널이 겹쳐진 흰색 셔츠 밑단" loading="lazy" aria-hidden="true">
+        </div>
+      </div>
+      <a class="text-link mono" href="portfolio.html">VIEW PORTFOLIO <span aria-hidden="true">+</span></a>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div><div class="section-label mono"><span class="plus" aria-hidden="true">+</span> ABOUT US</div><h2 id="about-title" class="display reveal">DID<span class="brand-slash">/</span>MALL</h2></div>
+        <div><p>우리는 옷을 이루는 선과 겹, 여밈의 위치를 다시 살핍니다. 평평한 패턴이 몸을 만나 접히고 비틀릴 때, DID MALL의 실루엣이 시작됩니다.</p><a href="about.html" class="button button-light">ABOUT DID MALL <span aria-hidden="true">+</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap mono"><span>© DID MALL</span><a href="#home">BACK TO TOP</a></footer>
+
+  <dialog id="paper" aria-labelledby="paper-title">
+    <div class="dialog-head"><span class="mono">DID MALL / STUDIO NOTES</span><form method="dialog"><button class="close-button" aria-label="화이트페이퍼 닫기">×</button></form></div>
+    <h2 id="paper-title" class="display">WHITE PAPER.</h2>
+    <h3>옷의 구조를 드러낸다는 것</h3><p>우리는 옷에 남는 봉제선과 접힌 자국을 디자인의 출발점으로 삼습니다. 재단에서 생긴 선을 따라가면 옷이 어떤 순서로 만들어졌는지 읽을 수 있습니다.</p>
+    <h3>움직임을 위한 비대칭</h3><p>한쪽 패널을 길게 두고, 여밈을 중심에서 옮깁니다. 입는 사람이 걷고 앉고 돌아설 때마다 다른 면이 드러나도록 설계합니다.</p>
+  </dialog>
+
+  <dialog id="product" aria-labelledby="product-title">
+    <div class="dialog-head"><span class="mono">EXPOSED SEAMS</span><form method="dialog"><button class="close-button" aria-label="상품 상세 닫기">×</button></form></div>
+    <div id="product-content"></div>
+  </dialog>
+
+  <dialog id="bag" aria-labelledby="bag-title">
+    <div class="dialog-head"><span class="mono">DID MALL</span><form method="dialog"><button class="close-button" aria-label="쇼핑백 닫기">×</button></form></div>
+    <h2 id="bag-title" class="display">YOUR BAG.</h2>
+    <div id="bag-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

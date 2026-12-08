@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leejinho970715-star.github.io/DID_MALL/sitemap-index.xml

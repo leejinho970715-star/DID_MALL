@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="234" height="48" viewBox="0 0 234 48" role="img" aria-label="DID MALL">
+  <g fill="#101010" fill-rule="evenodd">
+    <path id="d" d="M2 5h13c11 0 18 7 18 19s-7 19-18 19H2V5zm10 9v20h3c5 0 8-3 8-10s-3-10-8-10h-3z"/>
+    <path d="M37 5h9v15l-9 3V5zm0 21 9-3v20h-9V26z"/>
+    <use href="#d" x="48"/>
+    <path d="M99 5h8L94 43h-8L99 5z"/>
+    <path d="M112 5h10l8 17 8-17h10v38h-9V21l-9 17-9-17v22h-9V5z"/>
+    <path d="M163 5h11l13 38h-10l-2-8h-13l-2 8h-10L163 5zm1 22h9l-4.5-14-4.5 14z"/>
+    <path d="M190 5h10v29h12v9h-22V5zm25 0h10v29h7v9h-17V5z"/>
+  </g>
+</svg>
