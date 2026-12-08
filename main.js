@@ -135,6 +135,14 @@ if ($("#filters")) {
 renderBag();
 
 const quickTop = $(".quick-top");
+const homeFooter = $("#footer");
+
+if (homeFooter && location.hash === "#footer") {
+  // Wait for the campaign and its scroll triggers to finish laying out the page.
+  window.addEventListener("load", () => requestAnimationFrame(() => {
+    if (location.hash === "#footer") homeFooter.scrollIntoView({behavior: "instant", block: "end"});
+  }), {once: true});
+}
 function updateQuickTop() {
   const hidden = scrollY < 360;
   if (quickTop.hidden !== hidden) quickTop.hidden = hidden;
