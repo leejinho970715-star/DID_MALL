@@ -254,7 +254,7 @@ dialog .display{font-size:clamp(2.7rem,7vw,5rem);margin-bottom:24px}
 .motion-active .hero{background:var(--ink)}
 .motion-active .motion-object img,.motion-active .drafting::before,.motion-active .drafting::after{animation:none}
 .motion-active .motion-object{transform-style:preserve-3d}
-.motion-active .campaign-scroll{--campaign-step:clamp(293px,64.5svh,540px);--campaign-travel:calc(var(--campaign-step) * var(--campaign-count,5) + 45svh);background:var(--ink)}
+.motion-active .campaign-scroll{--campaign-step:clamp(439.5px,96.75svh,810px);--campaign-travel:calc(var(--campaign-step) * var(--campaign-count,5) + 67.5svh);background:var(--ink)}
 .motion-active .campaign-scroll::after{content:"";display:block;height:var(--campaign-travel)}
 .motion-active .hero{position:sticky;top:var(--campaign-pin-top,var(--bar))}
 .motion-active .hero-stage{min-height:calc(100svh - var(--bar))}
@@ -270,7 +270,7 @@ dialog .display{font-size:clamp(2.7rem,7vw,5rem);margin-bottom:24px}
 .campaign-overlays .campaign-copy .display{font-size:clamp(3.3rem,min(9.3vw,18svh),9rem)}
 .campaign-overlays .campaign-copy .button{text-shadow:none}
 @media(min-width:781px) and (min-height:580px){
-  .motion-active .campaign-scroll{--campaign-step:clamp(383px,72svh,660px);background:var(--ink) url("assets/atelier-texture.jpg") center / cover fixed}
+  .motion-active .campaign-scroll{--campaign-step:clamp(574.5px,108svh,990px);background:var(--ink) url("assets/atelier-texture.jpg") center / cover fixed}
 }
 @media(min-width:781px){
   .manifest-grid .motion-object{margin-block-start:clamp(18px,5vw,72px)}
