@@ -134,6 +134,15 @@ if ($("#filters")) {
 }
 renderBag();
 
+const quickTop = $(".quick-top");
+function updateQuickTop() {
+  const hidden = scrollY < 360;
+  if (quickTop.hidden !== hidden) quickTop.hidden = hidden;
+}
+addEventListener("scroll", updateQuickTop, {passive:true});
+addEventListener("pageshow", updateQuickTop);
+updateQuickTop();
+
 const menu = $(".menu-toggle");
 function toggleMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
