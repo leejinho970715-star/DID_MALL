@@ -14,6 +14,10 @@
   let playback = null;
   let updatePending = false;
   let trackedWidth = 0;
+  let lastWheelTime = -Infinity;
+  let wheelScrollsContent = false;
+  let wheelMoved = false;
+  let wheelDistance = 0;
 
   const number = (value) => String(value).padStart(2, "0");
   const slideForHash = () => slides.findIndex((slide) => "#" + slide.id === location.hash);
@@ -78,12 +82,41 @@
       render(index);
     });
   }, {passive: true});
-  for (const eventName of ["wheel", "touchstart", "pointerdown"]) {
+  for (const eventName of ["touchstart", "pointerdown"]) {
     deck.addEventListener(eventName, () => {
       destination = null;
       if (playback !== null) setPlayback(false);
     }, {passive: true});
   }
+  deck.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || event.metaKey) return;
+
+    const unit = event.deltaMode;
+    const vertical = !event.shiftKey && Math.abs(event.deltaY) >= Math.abs(event.deltaX);
+    const delta = vertical ? event.deltaY : event.deltaX || event.deltaY;
+    if (!delta) return;
+
+    if (event.timeStamp - lastWheelTime > 180) {
+      const slide = slides[active];
+      wheelScrollsContent = vertical && (delta < 0
+        ? slide.scrollTop > 1
+        : slide.scrollTop + slide.clientHeight < slide.scrollHeight - 1);
+      wheelMoved = false;
+      wheelDistance = 0;
+    }
+    lastWheelTime = event.timeStamp;
+    if (playback !== null) setPlayback(false);
+    if (wheelScrollsContent && vertical) return;
+
+    event.preventDefault();
+    if (wheelScrollsContent || wheelMoved) return;
+    wheelDistance += delta * (unit === 1 ? 16 : unit === 2 ? deck.clientWidth : 1);
+    if (Math.abs(wheelDistance) < 24) return;
+
+    // One transition per wheel gesture, including its momentum events.
+    wheelMoved = true;
+    move(Math.sign(wheelDistance));
+  }, {passive: false});
   previous.addEventListener("click", () => move(-1));
   next.addEventListener("click", () => move(1));
   jump.addEventListener("change", () => {
