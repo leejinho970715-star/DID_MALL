@@ -19,18 +19,67 @@
       scrollTrigger: {start: 0, end: "max", scrub: true}
     });
 
-    function reveal(target, trigger) {
-      gsap.fromTo(target, {y: 32, opacity: .55}, {
+    function popIn(target, trigger) {
+      gsap.fromTo(target, {y: 37, opacity: .25}, {
         y: 0,
         opacity: 1,
-        ease: "power3.out",
-        duration: .7,
-        stagger: .12,
-        scrollTrigger: {trigger, start: "top 92%", once: true}
+        ease: "back.out(1.9)",
+        duration: .66,
+        stagger: .095,
+        scrollTrigger: {trigger, start: "top 94%", once: true}
       });
     }
 
-    document.querySelectorAll(".reveal:not(.manifest-title)").forEach((element) => reveal(element, element));
+    const titleRuns = [];
+    const segmenter = Intl.Segmenter ? new Intl.Segmenter(document.documentElement.lang, {granularity: "grapheme"}) : null;
+
+    function typeTitle(heading, timeline, start) {
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
+        acceptNode: (node) => /\S/.test(node.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP
+      });
+      const nodes = [];
+      const letters = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (const node of nodes) {
+        const run = document.createElement("span");
+        const graphemes = segmenter
+          ? Array.from(segmenter.segment(node.data), ({segment}) => segment)
+          : Array.from(node.data);
+        for (const grapheme of graphemes) {
+          if (/\s/.test(grapheme)) {
+            run.append(grapheme);
+            continue;
+          }
+          const letter = document.createElement("span");
+          letter.textContent = grapheme;
+          run.append(letter);
+          letters.push(letter);
+        }
+        titleRuns.push({run, node});
+        node.replaceWith(run);
+      }
+      if (!letters.length) return;
+      const typing = {opacity: 1, duration: .012, ease: "none", stagger: {amount: Math.min(.77, letters.length * .034)}};
+      if (timeline) {
+        timeline.fromTo(letters, {opacity: 0}, {...typing, stagger: {amount: .29}}, start);
+      } else {
+        gsap.fromTo(letters, {opacity: 0}, {
+          ...typing, scrollTrigger: {trigger: heading, start: "top 90%", once: true}
+        });
+      }
+    }
+
+    document.querySelectorAll("main h1, main h2.display:not(.campaign-copy h2)").forEach((heading) => typeTitle(heading));
+    for (const block of document.querySelectorAll(
+      ".manifest-copy p, .motion-object, .shop-heading p, .look-heading p, .look-frame, .portfolio .section-head p, .studies, .study-preview, .about-grid > :last-child, .subhero-copy p, .subhero-media, .principles, .process-layout, .paper-hero p, .paper-content section, .paper-photo"
+    )) {
+      if (!block.getClientRects().length) continue;
+      const children = block.matches(".process-layout") ? block.children : block;
+      popIn(children, block);
+    }
+    const products = document.querySelector(".products");
+    if (products && products.children.length) popIn(products.children, products);
+
     for (const frame of conditions.wide ? document.querySelectorAll("[data-scroll-frame]") : []) {
       gsap.fromTo(frame.querySelector("img"), {scale: 1.18, yPercent: -6}, {
         scale: 1.18,
@@ -46,11 +95,6 @@
         ease: "none",
         scrollTrigger: {trigger: section, start: "top bottom", end: "bottom top", scrub: .6}
       });
-    }
-
-    const studioProcess = document.querySelector(".process-layout");
-    if (studioProcess) {
-      reveal(studioProcess.querySelectorAll(".process-frame, .process-info"), studioProcess);
     }
 
     const studyPreview = document.querySelector(".study-preview");
@@ -69,16 +113,17 @@
     studyPreview?.addEventListener("studychange", context.changeStudy);
 
     const hero = document.querySelector(".hero");
-    const cleanupCampaign = hero && animateCampaign(context, hero, reveal);
+    const cleanupCampaign = hero && animateCampaign(context, hero, typeTitle);
     return () => {
       document.documentElement.classList.remove("motion-active");
       studyPreview?.removeEventListener("studychange", context.changeStudy);
       studies?.removeEventListener("toggle", refreshStudies, true);
       if (cleanupCampaign) cleanupCampaign();
+      for (const {run, node} of titleRuns) run.replaceWith(node);
     };
   });
 
-  function animateCampaign(context, hero, reveal) {
+  function animateCampaign(context, hero, typeTitle) {
     const {conditions} = context;
     const header = document.querySelector(".header");
     const campaign = hero.parentElement;
@@ -140,6 +185,7 @@
           autoAlpha: 1, y: 0, duration: .39, ease: "power2.out"
         }, start + .42)
         .set(outgoing, {visibility: "hidden"}, start + .77);
+      typeTitle(captions[index].querySelector("h2"), timeline, start + .46);
     });
     timeline.to(".hero-grid", {opacity: .18, duration: .34}, cards.length + .4);
 
@@ -153,15 +199,6 @@
     }
     timeline.eventCallback("onUpdate", updateFrame);
     updateFrame();
-
-    gsap.fromTo(".manifest-title .title-line", {yPercent: 108, skewY: -5}, {
-      yPercent: 0,
-      skewY: 0,
-      ease: "power3.out",
-      duration: .85,
-      stagger: .13,
-      scrollTrigger: {trigger: ".manifest-title", start: "top 91%", once: true}
-    });
 
     const hardware = document.querySelector(".motion-object");
     gsap.fromTo(hardware.querySelector("img"), {rotation: -21, rotationY: -30, scale: .84}, {
@@ -177,8 +214,6 @@
       ease: "none",
       scrollTrigger: {trigger: hardware, start: "top bottom", end: "bottom top", scrub: .55}
     });
-
-    reveal(".products > article", ".products");
 
     gsap.fromTo(".look-heading", {x: 20, opacity: .65}, {
       x: 0,
