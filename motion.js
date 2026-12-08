@@ -13,7 +13,69 @@
     if (!conditions.motion) return;
 
     document.documentElement.classList.add("motion-active");
+    gsap.fromTo(".scroll-progress", {scaleX: 0}, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: {start: 0, end: "max", scrub: true}
+    });
+
+    function reveal(target, trigger) {
+      gsap.fromTo(target, {y: 32, opacity: .55}, {
+        y: 0,
+        opacity: 1,
+        ease: "power3.out",
+        duration: .7,
+        stagger: .12,
+        scrollTrigger: {trigger, start: "top 92%", once: true}
+      });
+    }
+
+    document.querySelectorAll(".reveal:not(.manifest-title)").forEach((element) => reveal(element, element));
+    for (const frame of document.querySelectorAll("[data-scroll-frame]")) {
+      gsap.fromTo(frame.querySelector("img"), {scale: 1.18, yPercent: -6}, {
+        scale: 1.18,
+        yPercent: 6,
+        ease: "none",
+        scrollTrigger: {trigger: frame, start: "top bottom", end: "bottom top", scrub: .65}
+      });
+    }
+
+    for (const section of document.querySelectorAll("[data-texture]")) {
+      gsap.fromTo(section, {"--texture-shift": "-7%"}, {
+        "--texture-shift": "7%",
+        ease: "none",
+        scrollTrigger: {trigger: section, start: "top bottom", end: "bottom top", scrub: .6}
+      });
+    }
+
+    const studioProcess = document.querySelector(".process-layout");
+    if (studioProcess) {
+      reveal(studioProcess.querySelectorAll(".process-frame, .process-info"), studioProcess);
+    }
+
+    const studyPreview = document.querySelector(".study-preview");
+    context.add("changeStudy", () => {
+      const image = studyPreview.querySelector(".study-image[aria-hidden=false]");
+      gsap.fromTo(image, {clipPath: "polygon(0 0, 78% 0, 60% 100%, 0 100%)"}, {
+        clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+        duration: .58,
+        ease: "power3.out",
+        overwrite: "auto"
+      });
+    });
+    studyPreview?.addEventListener("studychange", context.changeStudy);
+
     const hero = document.querySelector(".hero");
+    const cleanupCampaign = hero && animateCampaign(context, hero, reveal);
+    return () => {
+      document.documentElement.classList.remove("motion-active");
+      studyPreview?.removeEventListener("studychange", context.changeStudy);
+      if (cleanupCampaign) cleanupCampaign();
+    };
+  });
+
+  function animateCampaign(context, hero, reveal) {
+    const {conditions} = context;
     const header = document.querySelector(".header");
     const initialMask = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
     const finalMask = conditions.pinned
@@ -37,12 +99,6 @@
       .to(".hero h1 > span:first-child", {xPercent: conditions.pinned ? -3 : -2}, 0)
       .to(".hero h1 > span:last-child", {xPercent: conditions.pinned ? 9 : 4}, 0)
       .to(".hero-grid", {opacity: .2}, 0);
-
-    gsap.fromTo(".scroll-progress", {scaleX: 0}, {
-      scaleX: 1,
-      ease: "none",
-      scrollTrigger: {start: 0, end: "max", scrub: true}
-    });
 
     gsap.fromTo(".manifest-title .title-line", {yPercent: 108, skewY: -5}, {
       yPercent: 0,
@@ -68,20 +124,14 @@
       scrollTrigger: {trigger: hardware, start: "top bottom", end: "bottom top", scrub: .55}
     });
 
-    function reveal(target, trigger) {
-      gsap.fromTo(target, {y: 32, opacity: .55}, {
-        y: 0,
-        opacity: 1,
-        ease: "power3.out",
-        duration: .7,
-        stagger: .12,
-        scrollTrigger: {trigger, start: "top 92%", once: true}
-      });
-    }
-
-    document.querySelectorAll(".reveal:not(.manifest-title)").forEach((element) => reveal(element, element));
     reveal(".products > article", ".products");
 
+    gsap.fromTo(".look-heading", {x: 20, opacity: .65}, {
+      x: 0,
+      opacity: 1,
+      ease: "power2.out",
+      scrollTrigger: {trigger: ".look-layout", start: "top 92%", end: "top 51%", scrub: .45}
+    });
     gsap.fromTo(".look-frame", {clipPath: "inset(4% 7% 8% 7%)"}, {
       clipPath: "inset(0% 0% 0% 0%)",
       ease: "none",
@@ -91,12 +141,17 @@
     const lookImage = document.querySelector("#look-image");
     context.add("changeLook", ({detail}) => {
       const from = detail.direction > 0 ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)";
-      gsap.fromTo(lookImage, {clipPath: from, scale: 1.045}, {
+      const lookPanels = lookImage.parentElement.querySelectorAll("img:not([hidden])");
+      gsap.fromTo(lookPanels, {clipPath: from, scale: 1.045}, {
         clipPath: "inset(0% 0% 0% 0%)",
         scale: 1,
         duration: .54,
+        stagger: .085,
         ease: "power3.out",
         overwrite: true
+      });
+      gsap.fromTo("#look-caption", {y: 7, opacity: .55}, {
+        y: 0, opacity: 1, duration: .4, ease: "power2.out", overwrite: true
       });
     });
     const changeLook = context.changeLook;
@@ -117,12 +172,11 @@
     }
 
     return () => {
-      document.documentElement.classList.remove("motion-active");
       lookImage.removeEventListener("lookchange", changeLook);
       hardware.removeEventListener("pointermove", tiltHardware);
       hardware.removeEventListener("pointerleave", resetHardware);
     };
-  });
+  }
 
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();

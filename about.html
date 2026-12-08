@@ -30,6 +30,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
+  <script src="assets/gsap.min.js" defer></script>
+  <script src="assets/ScrollTrigger.min.js" defer></script>
+  <script src="motion.js" defer></script>
   <script src='process.js' defer></script>
 </head>
 <body>
@@ -42,7 +45,7 @@
       <a href="./#lookbook" class="nav-link">LOOKBOOK</a>
       <a href="portfolio.html" class="nav-link">PORTFOLIO</a>
       <a href="about.html" class="nav-link" aria-current="page">ABOUT US</a>
-      <button type="button" class="nav-link" data-open="paper">WHITE PAPER</button>
+      <a href="white-paper.html" class="nav-link">WHITE PAPER</a>
     </nav>
     <button type="button" class="bag-button" data-open="bag" aria-label="쇼핑백 열기">BAG <span id="bag-count">0</span></button>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -56,9 +59,9 @@
         <p>우리는 옷을 이루는 선과 겹, 여밈의 위치를 다시 살핍니다. 평평한 패턴이 몸을 만나 접히고 비틀릴 때, DID MALL의 실루엣이 시작됩니다.</p>
         <a class="button button-light" href="#process">EXPLORE THE PROCESS <span aria-hidden="true">+</span></a>
       </div>
-      <div class="subhero-media"><img src="assets/process-drape.jpg" width="512" height="1024" fetchpriority="high" alt="인체 모형에 블랙 재킷의 비대칭 여밈을 맞춰보는 재단 작업"></div>
+      <div class="subhero-media" data-scroll-frame><img src="assets/process-drape.jpg" width="512" height="1024" fetchpriority="high" alt="인체 모형에 블랙 재킷의 비대칭 여밈을 맞춰보는 재단 작업"></div>
     </section>
-    <section class="wrap subsection" aria-labelledby="approach-title">
+    <section class="wrap subsection approach" aria-labelledby="approach-title">
       <div class="section-label mono"><span class="plus" aria-hidden="true">+</span> DESIGN APPROACH</div>
       <div class="section-head"><h2 class="display" id="approach-title">HOW WE CUT.</h2></div>
       <div class="principles">
@@ -67,7 +70,7 @@
         <article><h3>움직이는 겹</h3><p>길이가 다른 패널 사이에 여유를 두어 걸을 때마다 안쪽의 선이 드러나게 합니다.</p></article>
       </div>
     </section>
-    <section class="process wrap subsection" id="process" aria-labelledby="process-title">
+    <section class="process wrap subsection photo-dark" id="process" data-texture aria-labelledby="process-title">
       <div class="section-label mono"><span class="plus" aria-hidden="true">+</span> ATELIER NOTES</div>
       <div class="section-head"><h2 class="display" id="process-title">THE PROCESS.</h2><p id="process-help">이미지를 위아래로 쓸거나 방향키로 다음 공정을 볼 수 있습니다.</p></div>
       <div class="process-layout">
@@ -95,18 +98,11 @@
     </section>
     <div class="wrap subsection sub-links">
       <a class="text-link mono" href="portfolio.html">VIEW PORTFOLIO <span aria-hidden="true">+</span></a>
-      <button class="button" type="button" data-open="paper">READ WHITE PAPER <span aria-hidden="true">+</span></button>
+      <a class="button" href="white-paper.html">READ WHITE PAPER <span aria-hidden="true">+</span></a>
     </div>
   </main>
 
   <footer class="footer wrap mono"><span>© DID MALL</span><a href="#top">BACK TO TOP</a></footer>
-
-  <dialog id="paper" aria-labelledby="paper-title">
-    <div class="dialog-head"><span class="mono">DID MALL / STUDIO NOTES</span><form method="dialog"><button class="close-button" aria-label="화이트페이퍼 닫기">×</button></form></div>
-    <h2 id="paper-title" class="display">WHITE PAPER.</h2>
-    <h3>옷의 구조를 드러낸다는 것</h3><p>우리는 옷에 남는 봉제선과 접힌 자국을 디자인의 출발점으로 삼습니다. 재단에서 생긴 선을 따라가면 옷이 어떤 순서로 만들어졌는지 읽을 수 있습니다.</p>
-    <h3>움직임을 위한 비대칭</h3><p>한쪽 패널을 길게 두고, 여밈을 중심에서 옮깁니다. 입는 사람이 걷고 앉고 돌아설 때마다 다른 면이 드러나도록 설계합니다.</p>
-  </dialog>
 
   <dialog id="bag" aria-labelledby="bag-title">
     <div class="dialog-head"><span class="mono">DID MALL</span><form method="dialog"><button class="close-button" aria-label="쇼핑백 닫기">×</button></form></div>

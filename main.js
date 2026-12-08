@@ -117,6 +117,7 @@ function showLook(direction) {
     $("#look-index").textContent = "0" + (look + 1) + " / 0" + looks.length;
     $("#look-title").textContent = entry.title;
     $("#look-caption").textContent = entry.caption;
+    $(".look-controls").style.setProperty("--look-progress", (look + 1) / looks.length);
     image.dispatchEvent(new CustomEvent("lookchange", {detail: {direction}}));
   }).catch(() => {
     if (lookRequest === request) look = Number($("#look-index").textContent.slice(0, 2)) - 1;
@@ -220,21 +221,26 @@ lookFrame?.addEventListener("pointerup", (event) => {
   if (Math.abs(x) > 42 && Math.abs(x) > Math.abs(y) * 1.4) showLook(x < 0 ? 1 : -1);
 });
 
-const portfolio = $(".portfolio-grid");
 const studies = $(".studies");
 const studyPreview = $(".study-preview");
+const studyEntries = [...(studies?.querySelectorAll("[data-study]") ?? [])];
 let selectedStudy = studyPreview?.dataset.current;
 let hoveredStudy;
 
 function showStudy(id) {
-  portfolio.dataset.current = id;
+  if (studyPreview.dataset.current === id) return;
   studyPreview.dataset.current = id;
+  const active = studyEntries.find((study) => study.dataset.study === id);
+  for (const study of studyEntries) study.toggleAttribute("data-active", study === active);
   for (const image of studyPreview.querySelectorAll("[data-preview]")) {
     image.setAttribute("aria-hidden", String(image.dataset.preview !== id));
   }
+  const caption = studyPreview.querySelector(".study-caption");
+  if (caption) caption.textContent = active.querySelector("summary").textContent.trim();
+  studyPreview.dispatchEvent(new CustomEvent("studychange"));
 }
 
-for (const study of studies?.querySelectorAll("[data-study]") ?? []) {
+for (const study of studyEntries) {
   const id = study.dataset.study;
   const summary = study.querySelector("summary");
   summary.addEventListener("pointerenter", (event) => {
@@ -256,4 +262,3 @@ studies?.addEventListener("pointerleave", () => {
 studies?.addEventListener("focusout", (event) => {
   if (!studies.contains(event.relatedTarget)) showStudy(hoveredStudy ?? selectedStudy);
 });
-if (selectedStudy) showStudy(selectedStudy);
