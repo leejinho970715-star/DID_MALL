@@ -6,7 +6,7 @@
   const media = gsap.matchMedia();
   media.add({
     motion: "(prefers-reduced-motion: no-preference)",
-    pinned: "(min-width: 781px) and (min-height: 580px)",
+    wide: "(min-width: 781px) and (min-height: 580px)",
     pointer: "(hover: hover) and (pointer: fine)"
   }, (context) => {
     const {conditions} = context;
@@ -77,28 +77,31 @@
   function animateCampaign(context, hero, reveal) {
     const {conditions} = context;
     const header = document.querySelector(".header");
+    const campaign = hero.parentElement;
     const initialMask = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
-    const finalMask = conditions.pinned
+    const finalMask = conditions.wide
       ? "polygon(21% 12%, 93% 4%, 96% 86%, 33% 96%)"
       : "polygon(4% 9%, 100% 0%, 96% 94%, 10% 100%)";
 
     gsap.timeline({
-      defaults: {ease: "none"},
+      defaults: {ease: "none", duration: .86},
       scrollTrigger: {
-        trigger: ".campaign-scroll",
-        start: () => "top top+=" + header.offsetHeight,
-        end: () => "+=" + (conditions.pinned
-          ? Math.max(1, hero.parentElement.offsetHeight - hero.offsetHeight)
-          : hero.offsetHeight * .62),
-        scrub: .35,
+        trigger: campaign,
+        start: () => {
+          const pinTop = Math.min(header.offsetHeight, innerHeight - hero.offsetHeight);
+          hero.style.setProperty("--campaign-pin-top", pinTop + "px");
+          return Math.max(0, campaign.getBoundingClientRect().top + scrollY - pinTop);
+        },
+        end: () => "+=" + Math.max(1, campaign.offsetHeight - hero.offsetHeight),
+        scrub: true,
         invalidateOnRefresh: true
       }
     })
       .fromTo(".hero-media", {clipPath: initialMask}, {clipPath: finalMask}, 0)
-      .fromTo(".hero-photo", {scale: 1}, {scale: conditions.pinned ? 1.19 : 1.11, yPercent: 4}, 0)
-      .to(".hero h1 > span:first-child", {xPercent: conditions.pinned ? -3 : -2}, 0)
-      .to(".hero h1 > span:last-child", {xPercent: conditions.pinned ? 9 : 4}, 0)
-      .to(".hero-grid", {opacity: .2}, 0);
+      .fromTo(".hero-photo", {scale: 1}, {scale: conditions.wide ? 1.19 : 1.11, yPercent: 4}, 0)
+      .to(".hero h1 > span:first-child", {xPercent: conditions.wide ? -3 : -2}, 0)
+      .to(".hero h1 > span:last-child", {xPercent: conditions.wide ? 9 : 4}, 0)
+      .to(".hero-grid", {opacity: .2, duration: 1}, 0);
 
     gsap.fromTo(".manifest-title .title-line", {yPercent: 108, skewY: -5}, {
       yPercent: 0,
@@ -172,6 +175,7 @@
     }
 
     return () => {
+      hero.style.removeProperty("--campaign-pin-top");
       lookImage.removeEventListener("lookchange", changeLook);
       hardware.removeEventListener("pointermove", tiltHardware);
       hardware.removeEventListener("pointerleave", resetHardware);

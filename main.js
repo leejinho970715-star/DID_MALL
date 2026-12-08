@@ -58,13 +58,14 @@ function renderProducts(category) {
 
 function showProduct(item) {
   $("#product-content").innerHTML =
-    '<div class="detail-grid"><img src="assets/' + item.image + '" alt="' + item.alt + '"><div>' +
+    '<div class="detail-grid"><img class="detail-image" src="assets/' + item.image + '" alt="' + item.alt + '"><div class="detail-copy">' +
     '<div class="mono">' + item.color + '</div><h2 id="product-title">' + item.name + '</h2>' +
-    '<strong>' + money(item.price) + '</strong><p>' + item.description + '</p>' +
-    '<div class="mono">SIZE</div><div class="size" role="group" aria-label="사이즈 선택">' +
+    '<strong>' + money(item.price) + '</strong><p>' + item.description + '</p></div></div>' +
+    '<div class="product-options"><div class="product-options-top">' +
+    '<span class="mono">SIZE</span><div class="size" role="group" aria-label="사이즈 선택">' +
     sizes.map((size) => '<button type="button" aria-pressed="false" data-size="' + size + '">' + size + '</button>').join("") +
-    '</div><button type="button" class="button" id="add-item" data-id="' + item.id + '">ADD TO BAG <span aria-hidden="true">+</span></button>' +
-    '<p class="form-note" id="size-note" role="status"></p></div></div>';
+    '</div></div><button type="button" class="button" id="add-item" data-id="' + item.id + '">ADD TO BAG <span aria-hidden="true">+</span></button>' +
+    '<p class="form-note" id="size-note" role="status"></p></div>';
   $("#product").showModal();
 }
 
