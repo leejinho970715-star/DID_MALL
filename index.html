@@ -50,11 +50,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261209-images">
+  <link rel="stylesheet" href="style.css?v=20261209-campaign">
   <script src="main.js?v=20261209-quick" defer></script>
   <script src="assets/gsap.min.js" defer></script>
   <script src="assets/ScrollTrigger.min.js" defer></script>
-  <script src="motion.js?v=20261209-images" defer></script>
+  <script src="motion.js?v=20261209-campaign" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">콘텐츠로 건너뛰기</a>
@@ -75,8 +75,9 @@
   <main id="main">
     <div class="campaign-scroll" id="home">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-stage">
       <div class="hero-media">
-        <img class="hero-photo" src="assets/campaign.jpg" alt="콘크리트 스튜디오에서 비대칭 블랙 테일러링을 입은 두 모델" fetchpriority="high">
+        <img class="hero-photo" src="assets/campaign.jpg" width="2022" height="778" alt="콘크리트 스튜디오에서 비대칭 블랙 테일러링을 입은 두 모델" fetchpriority="high">
       </div>
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-inner">
@@ -86,8 +87,52 @@
           <p>잘라낸 경계, 드러난 구조.</p>
           <a class="button button-light" href="#shop">SHOP THE COLLECTION <span aria-hidden="true">+</span></a>
         </div>
-        <div class="hero-bottom mono"><a href="#manifesto">SCROLL TO EXPLORE</a><span>EXPOSED SEAMS / EDITION 01</span></div>
+        <div class="campaign-overlays"></div>
+        <div class="hero-bottom mono"><a href="#manifesto">SCROLL TO EXPLORE</a><span class="campaign-count" aria-label="캠페인 화보 순서"><span id="campaign-index">01</span> / 06</span><span class="hero-edition">EXPOSED SEAMS / EDITION 01</span></div>
       </div>
+      </div>
+      <ol class="campaign-cards" aria-label="EXPOSED SEAMS 캠페인 화보">
+        <li class="campaign-card">
+          <img src="assets/campaign-seam.jpg" width="1600" height="900" alt="밝은 가봉선과 비대칭 라펠이 드러난 블랙 코트의 인물 화보" decoding="async">
+          <div class="campaign-copy">
+            <h2 class="display">SEAMS OUT.</h2>
+            <p>겉으로 돌린 시접을 따라 라펠의 구조가 드러납니다.</p>
+            <a class="button button-light" href="portfolio.html#archive">VIEW THE ARCHIVE <span aria-hidden="true">+</span></a>
+          </div>
+        </li>
+        <li class="campaign-card">
+          <img src="assets/campaign-bias.jpg" width="1600" height="900" alt="콘크리트 공간에서 걸음을 내딛는 모델과 펼쳐지는 코트 자락" decoding="async" fetchpriority="low">
+          <div class="campaign-copy">
+            <h2 class="display">CUT TO<br>MOVE.</h2>
+            <p>걸음을 옮길 때 코트 자락이 사선으로 펼쳐집니다.</p>
+            <a class="button button-light" href="#lookbook">OPEN THE LOOKBOOK <span aria-hidden="true">+</span></a>
+          </div>
+        </li>
+        <li class="campaign-card">
+          <img src="assets/campaign-layers.jpg" width="1600" height="900" alt="금속 벤치에 앉아 겹단이 있는 아이보리 셔츠를 보여주는 모델" decoding="async" fetchpriority="low">
+          <div class="campaign-copy">
+            <h2 class="display">LAYER<br>BY LAYER.</h2>
+            <p>길이가 다른 패널이 움직일 때마다 안쪽 겹이 드러납니다.</p>
+            <a class="button button-light" href="#shop">EXPLORE THE PIECES <span aria-hidden="true">+</span></a>
+          </div>
+        </li>
+        <li class="campaign-card">
+          <img src="assets/campaign-hardware.jpg" width="1600" height="900" alt="검은 울 패널의 금속 스냅을 조절하는 손과 드러난 시접" decoding="async" fetchpriority="low">
+          <div class="campaign-copy">
+            <h2 class="display">HOLD /<br>RELEASE.</h2>
+            <p>스냅을 열면 한 겹이 풀리고 실루엣이 달라집니다.</p>
+            <a class="button button-light" href="about.html#process">SEE THE PROCESS <span aria-hidden="true">+</span></a>
+          </div>
+        </li>
+        <li class="campaign-card">
+          <img src="assets/campaign-finale.jpg" width="1600" height="900" alt="빛이 들어오는 출입구 앞에서 블랙 테일러링을 착용한 두 모델" decoding="async" fetchpriority="low">
+          <div class="campaign-copy">
+            <h2 class="display">TWO<br>FORMS.</h2>
+            <p>같은 검정에 서로 다른 절개. 두 실루엣을 나란히 놓았습니다.</p>
+            <a class="button button-light" href="white-paper.html">READ THE WHITE PAPER <span aria-hidden="true">+</span></a>
+          </div>
+        </li>
+      </ol>
     </section>
     </div>
 

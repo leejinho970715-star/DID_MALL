@@ -82,13 +82,21 @@
     const {conditions} = context;
     const header = document.querySelector(".header");
     const campaign = hero.parentElement;
+    const original = hero.querySelector(".hero-media");
+    const cards = [...hero.querySelectorAll(".campaign-card")];
+    const frames = [original, ...cards];
+    const frameCount = hero.querySelector("#campaign-index");
+    const overlay = hero.querySelector(".campaign-overlays");
+    const captions = cards.map((card) => card.querySelector(".campaign-copy").cloneNode(true));
+    overlay.replaceChildren(...captions);
     const initialMask = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
     const finalMask = conditions.wide
-      ? "polygon(21% 12%, 93% 4%, 96% 86%, 33% 96%)"
-      : "polygon(4% 9%, 100% 0%, 96% 94%, 10% 100%)";
+      ? "polygon(8% 7%, 98% 0%, 100% 93%, 12% 100%)"
+      : "polygon(4% 5%, 100% 0%, 97% 97%, 6% 100%)";
 
-    gsap.timeline({
-      defaults: {ease: "none", duration: .86},
+    campaign.style.setProperty("--campaign-count", cards.length);
+    const timeline = gsap.timeline({
+      defaults: {ease: "none"},
       scrollTrigger: {
         trigger: campaign,
         start: () => {
@@ -100,12 +108,51 @@
         scrub: true,
         invalidateOnRefresh: true
       }
-    })
-      .fromTo(".hero-media", {clipPath: initialMask}, {clipPath: finalMask}, 0)
-      .fromTo(".hero-photo", {scale: 1}, {scale: conditions.wide ? 1.19 : 1.11, yPercent: 4}, 0)
-      .to(".hero h1 > span:first-child", {xPercent: conditions.wide ? -3 : -2}, 0)
-      .to(".hero h1 > span:last-child", {xPercent: conditions.wide ? 9 : 4}, 0)
-      .to(".hero-grid", {opacity: .2, duration: 1}, 0);
+    });
+
+    timeline
+      .fromTo(original, {clipPath: initialMask}, {clipPath: finalMask, duration: .84}, 0)
+      .fromTo(".hero-photo", {scale: 1}, {scale: conditions.wide ? 1.14 : 1.08, yPercent: 3, duration: .84}, 0)
+      .to(".hero h1 > span:last-child", {xPercent: conditions.wide ? 7 : 4, duration: .71}, .15)
+      .to(".hero-grid", {opacity: .28, duration: .8}, .2);
+
+    cards.forEach((card, index) => {
+      const start = index + .54;
+      const outgoing = frames[index];
+      const previousCopy = index === 0 ? hero.querySelector(".hero-copy") : captions[index - 1];
+      timeline
+        .set(card, {visibility: "visible"}, start)
+        .fromTo(card, {
+          yPercent: 102,
+          rotationX: conditions.wide ? 32 : 23,
+          scale: .95,
+          transformPerspective: 1200
+        }, {
+          yPercent: 0,
+          rotationX: 0,
+          scale: 1,
+          duration: .76,
+          ease: "power2.out"
+        }, start)
+        .to(outgoing, {scale: 1.035, yPercent: -3, duration: .63, ease: "power1.out"}, start)
+        .to(previousCopy, {autoAlpha: 0, y: -22, duration: .38, ease: "power2.in"}, start)
+        .fromTo(captions[index], {autoAlpha: 0, y: 30}, {
+          autoAlpha: 1, y: 0, duration: .39, ease: "power2.out"
+        }, start + .42)
+        .set(outgoing, {visibility: "hidden"}, start + .77);
+    });
+    timeline.to(".hero-grid", {opacity: .18, duration: .34}, cards.length + .4);
+
+    let activeFrame = -1;
+    function updateFrame() {
+      const frame = Math.min(cards.length, Math.floor(timeline.time() + .02));
+      if (frame === activeFrame) return;
+      activeFrame = frame;
+      hero.dataset.frame = String(frame + 1);
+      frameCount.textContent = String(frame + 1).padStart(2, "0");
+    }
+    timeline.eventCallback("onUpdate", updateFrame);
+    updateFrame();
 
     gsap.fromTo(".manifest-title .title-line", {yPercent: 108, skewY: -5}, {
       yPercent: 0,
@@ -182,7 +229,11 @@
     }
 
     return () => {
+      campaign.style.removeProperty("--campaign-count");
       hero.style.removeProperty("--campaign-pin-top");
+      delete hero.dataset.frame;
+      frameCount.textContent = "01";
+      overlay.replaceChildren();
       lookImage.removeEventListener("lookchange", changeLook);
       hardware.removeEventListener("pointermove", tiltHardware);
       hardware.removeEventListener("pointerleave", resetHardware);
