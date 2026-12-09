@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://leejinho970715-star.github.io/DID_MALL/sitemap-index.xml
+Sitemap: https://didmall.vercel.app/sitemap.xml
