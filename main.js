@@ -101,6 +101,7 @@ function showLook(direction) {
   look = (look + direction + looks.length) % looks.length;
   const request = ++lookRequest;
   const entry = looks[look];
+  document.querySelector('#style-edit')?.choose?.(['해체주의','비대칭','레이어링'][look]);
   const image = $("#look-image");
   const detail = $("#look-detail");
   Promise.all([entry.image, entry.detail].filter(Boolean).map((file) => {
