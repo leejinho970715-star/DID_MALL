@@ -281,3 +281,13 @@ studies?.addEventListener("pointerleave", () => {
 studies?.addEventListener("focusout", (event) => {
   if (!studies.contains(event.relatedTarget)) showStudy(hoveredStudy ?? selectedStudy);
 });
+
+// Shared footer on the storefront and project pages.
+;(() => {
+  const info = document.querySelector("footer .brand-purpose > div")
+  if (!info || info.querySelector(".brand-info")) return
+  const credits = info.closest("footer").querySelector(".footer-brand > span")
+  if (credits?.textContent.includes("©")) credits.remove()
+  info.querySelector("p")?.remove()
+  info.insertAdjacentHTML("beforeend", "<div class=\"brand-info\"><p>DID MALL은 옷의 익숙한 구조를 새롭게 해석한 해체주의 패션 포트폴리오입니다.</p><p>자체 컬렉션 룩북에서 겉으로 드러난 봉제선과 비대칭 재단, 여러 겹으로 포갠 밑단을 찾아보세요.</p><p>무신사 추천 코너에서는 눈길을 끈 디테일을 일상에서 입어 볼 수 있도록 다른 브랜드의 제품과 코디를 소개합니다.</p><div class=\"brand-credits\"><strong>© 2026 DID MALL. All rights reserved.</strong><span>Designed &amp; Developed By EungyuLee</span><span>문의 : <a href=\"mailto:leejinho970715@gmail.com\">leejinho970715@gmail.com</a></span></div><p class=\"brand-notice\">DID MALL는 무신사 입점 상품을 소개하는 비공식 개인 포트폴리오입니다.<br>무신사 및 소개된 입점 브랜드와 제휴한 서비스가 아닙니다.</p></div>")
+})()
